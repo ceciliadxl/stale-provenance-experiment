@@ -1,0 +1,6 @@
+.venv/
+.toolchain/
+__pycache__/
+*.pyc
+.pytest_cache/
+results/.mplcache/

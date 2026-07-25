@@ -1,0 +1,4 @@
+representation,representation_label,total_queries,direct,inferred,ambiguous,unavailable,correct,direct_answer_rate,correct_answer_rate,ambiguity_rate,unavailable_rate,inference_dependency_rate,scenario_distinguishability_query,scenario_distinguishability_structural,q6_precision,q6_recall,q6_exact_match
+flcsp_style,FLCSP-style representation,21,9,0,3,9,9,0.4286,0.4286,0.1429,0.4286,0.0,0.0,0.3333,1.0,1.0,1.0
+orbitchain_style,ORBITCHAIN-style representation,21,3,12,3,3,12,0.1429,0.5714,0.1429,0.1429,0.5714,0.0,0.3333,1.0,1.0,1.0
+proposed,Proposed representation,21,21,0,0,0,21,1.0,1.0,0.0,0.0,0.0,1.0,1.0,1.0,1.0,1.0

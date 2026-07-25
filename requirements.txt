@@ -1,0 +1,8 @@
+# Experiment A -- provenance representation capability evaluation
+# Python 3.11+ is required.
+networkx>=3.2
+pandas>=2.1
+pytest>=7.4
+
+# Optional: only used to draw results/query_coverage.png
+matplotlib>=3.8

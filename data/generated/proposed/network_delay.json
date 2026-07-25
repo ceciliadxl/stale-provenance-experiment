@@ -1,0 +1,849 @@
+{
+  "graph": {
+    "representation": "proposed",
+    "scenario_id": "network_delay"
+  },
+  "nodes": [
+    {
+      "aggregation_id": "A4",
+      "id": "Aggregation_A4",
+      "lifecycle_status": "aggregated",
+      "node_type": "Activity",
+      "representation": "proposed",
+      "round": 4,
+      "scenario_id": "network_delay",
+      "subtype": "Aggregation",
+      "timestamp": 32,
+      "update_id": "U1"
+    },
+    {
+      "block_id": "BLOCK_30",
+      "id": "BLOCK_30",
+      "node_type": "Entity",
+      "representation": "proposed",
+      "scenario_id": "network_delay",
+      "subtype": "Block",
+      "timestamp": null
+    },
+    {
+      "block_id": "BLOCK_31",
+      "id": "BLOCK_31",
+      "node_type": "Entity",
+      "representation": "proposed",
+      "scenario_id": "network_delay",
+      "subtype": "Block",
+      "timestamp": null
+    },
+    {
+      "block_id": "BLOCK_32",
+      "id": "BLOCK_32",
+      "node_type": "Entity",
+      "representation": "proposed",
+      "scenario_id": "network_delay",
+      "subtype": "Block",
+      "timestamp": null
+    },
+    {
+      "block_id": "BLOCK_6",
+      "id": "BLOCK_6",
+      "node_type": "Entity",
+      "representation": "proposed",
+      "scenario_id": "network_delay",
+      "subtype": "Block",
+      "timestamp": null
+    },
+    {
+      "id": "BlockchainRecording_TX_ACC_U1",
+      "node_type": "Activity",
+      "representation": "proposed",
+      "scenario_id": "network_delay",
+      "subtype": "BlockchainRecording",
+      "timestamp": null
+    },
+    {
+      "id": "BlockchainRecording_TX_AGG_A4",
+      "node_type": "Activity",
+      "representation": "proposed",
+      "scenario_id": "network_delay",
+      "subtype": "BlockchainRecording",
+      "timestamp": null
+    },
+    {
+      "id": "BlockchainRecording_TX_INC_U1",
+      "node_type": "Activity",
+      "representation": "proposed",
+      "scenario_id": "network_delay",
+      "subtype": "BlockchainRecording",
+      "timestamp": null
+    },
+    {
+      "id": "BlockchainRecording_TX_RCV_U1",
+      "node_type": "Activity",
+      "representation": "proposed",
+      "scenario_id": "network_delay",
+      "subtype": "BlockchainRecording",
+      "timestamp": null
+    },
+    {
+      "id": "BlockchainRecording_TX_SUB_U1",
+      "node_type": "Activity",
+      "representation": "proposed",
+      "scenario_id": "network_delay",
+      "subtype": "BlockchainRecording",
+      "timestamp": null
+    },
+    {
+      "id": "Coordinator",
+      "node_type": "Agent",
+      "representation": "proposed",
+      "scenario_id": "network_delay",
+      "subtype": "Coordinator",
+      "timestamp": null
+    },
+    {
+      "id": "GM1",
+      "node_type": "Entity",
+      "representation": "proposed",
+      "round": 1,
+      "scenario_id": "network_delay",
+      "subtype": "GlobalModelVersion",
+      "timestamp": 0,
+      "version": 1
+    },
+    {
+      "id": "GM2",
+      "node_type": "Entity",
+      "representation": "proposed",
+      "round": 2,
+      "scenario_id": "network_delay",
+      "subtype": "GlobalModelVersion",
+      "timestamp": 10,
+      "version": 2
+    },
+    {
+      "id": "GM3",
+      "node_type": "Entity",
+      "representation": "proposed",
+      "round": 3,
+      "scenario_id": "network_delay",
+      "subtype": "GlobalModelVersion",
+      "timestamp": 20,
+      "version": 3
+    },
+    {
+      "id": "GM4",
+      "node_type": "Entity",
+      "representation": "proposed",
+      "round": 4,
+      "scenario_id": "network_delay",
+      "subtype": "GlobalModelVersion",
+      "timestamp": 32,
+      "version": 4
+    },
+    {
+      "id": "GM5",
+      "node_type": "Entity",
+      "representation": "proposed",
+      "round": 5,
+      "scenario_id": "network_delay",
+      "subtype": "GlobalModelVersion",
+      "timestamp": 40,
+      "version": 5
+    },
+    {
+      "id": "GM6",
+      "node_type": "Entity",
+      "representation": "proposed",
+      "round": 6,
+      "scenario_id": "network_delay",
+      "subtype": "GlobalModelVersion",
+      "timestamp": 50,
+      "version": 6
+    },
+    {
+      "id": "GlobalModelGeneration_GM4",
+      "lifecycle_status": "published",
+      "node_type": "Activity",
+      "representation": "proposed",
+      "scenario_id": "network_delay",
+      "subtype": "GlobalModelGeneration",
+      "timestamp": 32
+    },
+    {
+      "id": "HospitalA",
+      "node_type": "Agent",
+      "representation": "proposed",
+      "scenario_id": "network_delay",
+      "subtype": "HospitalClient",
+      "timestamp": null
+    },
+    {
+      "id": "HospitalB",
+      "node_type": "Agent",
+      "representation": "proposed",
+      "scenario_id": "network_delay",
+      "subtype": "HospitalClient",
+      "timestamp": null
+    },
+    {
+      "id": "HospitalC",
+      "node_type": "Agent",
+      "representation": "proposed",
+      "scenario_id": "network_delay",
+      "subtype": "HospitalClient",
+      "timestamp": null
+    },
+    {
+      "end_time": 5,
+      "id": "LocalTraining_U1",
+      "lifecycle_status": "trained",
+      "node_type": "Activity",
+      "representation": "proposed",
+      "scenario_id": "network_delay",
+      "start_time": 1,
+      "subtype": "LocalTraining",
+      "timestamp": 5,
+      "update_id": "U1"
+    },
+    {
+      "id": "State_acceptance",
+      "node_type": "Entity",
+      "observed_model": "GM3",
+      "phase": "acceptance",
+      "representation": "proposed",
+      "scenario_id": "network_delay",
+      "subtype": "ModelStateSnapshot",
+      "timestamp": 31
+    },
+    {
+      "id": "State_aggregation",
+      "node_type": "Entity",
+      "observed_model": "GM3",
+      "phase": "aggregation",
+      "representation": "proposed",
+      "scenario_id": "network_delay",
+      "subtype": "ModelStateSnapshot",
+      "timestamp": 32
+    },
+    {
+      "id": "State_incorporation",
+      "node_type": "Entity",
+      "observed_model": "GM3",
+      "phase": "incorporation",
+      "representation": "proposed",
+      "scenario_id": "network_delay",
+      "subtype": "ModelStateSnapshot",
+      "timestamp": 32
+    },
+    {
+      "id": "State_reception",
+      "node_type": "Entity",
+      "observed_model": "GM3",
+      "phase": "reception",
+      "representation": "proposed",
+      "scenario_id": "network_delay",
+      "subtype": "ModelStateSnapshot",
+      "timestamp": 30
+    },
+    {
+      "id": "State_submission",
+      "node_type": "Entity",
+      "observed_model": "GM1",
+      "phase": "submission",
+      "representation": "proposed",
+      "scenario_id": "network_delay",
+      "subtype": "ModelStateSnapshot",
+      "timestamp": 6
+    },
+    {
+      "id": "State_training_end",
+      "node_type": "Entity",
+      "observed_model": "GM1",
+      "phase": "training_end",
+      "representation": "proposed",
+      "scenario_id": "network_delay",
+      "subtype": "ModelStateSnapshot",
+      "timestamp": 5
+    },
+    {
+      "id": "State_training_start",
+      "node_type": "Entity",
+      "observed_model": "GM1",
+      "phase": "training_start",
+      "representation": "proposed",
+      "scenario_id": "network_delay",
+      "subtype": "ModelStateSnapshot",
+      "timestamp": 1
+    },
+    {
+      "id": "TX_ACC_U1",
+      "node_type": "Entity",
+      "representation": "proposed",
+      "scenario_id": "network_delay",
+      "subtype": "Transaction",
+      "timestamp": null,
+      "transaction_id": "TX_ACC_U1"
+    },
+    {
+      "id": "TX_AGG_A4",
+      "node_type": "Entity",
+      "representation": "proposed",
+      "scenario_id": "network_delay",
+      "subtype": "Transaction",
+      "timestamp": null,
+      "transaction_id": "TX_AGG_A4"
+    },
+    {
+      "id": "TX_INC_U1",
+      "node_type": "Entity",
+      "representation": "proposed",
+      "scenario_id": "network_delay",
+      "subtype": "Transaction",
+      "timestamp": null,
+      "transaction_id": "TX_INC_U1"
+    },
+    {
+      "id": "TX_RCV_U1",
+      "node_type": "Entity",
+      "representation": "proposed",
+      "scenario_id": "network_delay",
+      "subtype": "Transaction",
+      "timestamp": null,
+      "transaction_id": "TX_RCV_U1"
+    },
+    {
+      "id": "TX_SUB_U1",
+      "node_type": "Entity",
+      "representation": "proposed",
+      "scenario_id": "network_delay",
+      "subtype": "Transaction",
+      "timestamp": null,
+      "transaction_id": "TX_SUB_U1"
+    },
+    {
+      "base_model": "GM1",
+      "client_id": "HospitalA",
+      "id": "U1",
+      "node_type": "Entity",
+      "representation": "proposed",
+      "scenario_id": "network_delay",
+      "subtype": "LocalUpdate",
+      "timestamp": null,
+      "weight": 0.25
+    },
+    {
+      "id": "UpdateAcceptance_U1",
+      "lifecycle_status": "accepted",
+      "node_type": "Activity",
+      "representation": "proposed",
+      "scenario_id": "network_delay",
+      "subtype": "UpdateAcceptance",
+      "timestamp": 31,
+      "update_id": "U1"
+    },
+    {
+      "id": "UpdateGeneration_U1",
+      "lifecycle_status": "generated",
+      "node_type": "Activity",
+      "representation": "proposed",
+      "scenario_id": "network_delay",
+      "subtype": "UpdateGeneration",
+      "timestamp": 5,
+      "update_id": "U1"
+    },
+    {
+      "id": "UpdateIncorporation_U1",
+      "lifecycle_status": "incorporated",
+      "node_type": "Activity",
+      "representation": "proposed",
+      "scenario_id": "network_delay",
+      "subtype": "UpdateIncorporation",
+      "timestamp": 32,
+      "update_id": "U1"
+    },
+    {
+      "id": "UpdateReception_U1",
+      "lifecycle_status": "received",
+      "node_type": "Activity",
+      "representation": "proposed",
+      "scenario_id": "network_delay",
+      "subtype": "UpdateReception",
+      "timestamp": 30,
+      "update_id": "U1"
+    },
+    {
+      "id": "UpdateSubmission_U1",
+      "lifecycle_status": "submitted",
+      "node_type": "Activity",
+      "representation": "proposed",
+      "scenario_id": "network_delay",
+      "subtype": "UpdateSubmission",
+      "timestamp": 6,
+      "update_id": "U1"
+    }
+  ],
+  "edges": [
+    {
+      "source": "Aggregation_A4",
+      "target": "HospitalA",
+      "relation": "hadContributor",
+      "representation": "proposed",
+      "scenario_id": "network_delay"
+    },
+    {
+      "source": "Aggregation_A4",
+      "target": "HospitalB",
+      "relation": "hadContributor",
+      "representation": "proposed",
+      "scenario_id": "network_delay"
+    },
+    {
+      "source": "Aggregation_A4",
+      "target": "HospitalC",
+      "relation": "hadContributor",
+      "representation": "proposed",
+      "scenario_id": "network_delay"
+    },
+    {
+      "source": "Aggregation_A4",
+      "target": "State_aggregation",
+      "relation": "observedState",
+      "representation": "proposed",
+      "scenario_id": "network_delay"
+    },
+    {
+      "source": "Aggregation_A4",
+      "target": "TX_AGG_A4",
+      "relation": "recordedIn",
+      "representation": "proposed",
+      "scenario_id": "network_delay"
+    },
+    {
+      "source": "Aggregation_A4",
+      "target": "GM3",
+      "relation": "used",
+      "representation": "proposed",
+      "scenario_id": "network_delay"
+    },
+    {
+      "source": "Aggregation_A4",
+      "target": "U1",
+      "relation": "used",
+      "representation": "proposed",
+      "scenario_id": "network_delay"
+    },
+    {
+      "source": "Aggregation_A4",
+      "target": "Coordinator",
+      "relation": "wasAssociatedWith",
+      "representation": "proposed",
+      "scenario_id": "network_delay"
+    },
+    {
+      "source": "Aggregation_A4",
+      "target": "UpdateIncorporation_U1",
+      "relation": "wasInformedBy",
+      "representation": "proposed",
+      "scenario_id": "network_delay"
+    },
+    {
+      "source": "BlockchainRecording_TX_ACC_U1",
+      "target": "Coordinator",
+      "relation": "wasAssociatedWith",
+      "representation": "proposed",
+      "scenario_id": "network_delay"
+    },
+    {
+      "source": "BlockchainRecording_TX_ACC_U1",
+      "target": "UpdateAcceptance_U1",
+      "relation": "wasInformedBy",
+      "representation": "proposed",
+      "scenario_id": "network_delay"
+    },
+    {
+      "source": "BlockchainRecording_TX_AGG_A4",
+      "target": "Coordinator",
+      "relation": "wasAssociatedWith",
+      "representation": "proposed",
+      "scenario_id": "network_delay"
+    },
+    {
+      "source": "BlockchainRecording_TX_AGG_A4",
+      "target": "Aggregation_A4",
+      "relation": "wasInformedBy",
+      "representation": "proposed",
+      "scenario_id": "network_delay"
+    },
+    {
+      "source": "BlockchainRecording_TX_INC_U1",
+      "target": "Coordinator",
+      "relation": "wasAssociatedWith",
+      "representation": "proposed",
+      "scenario_id": "network_delay"
+    },
+    {
+      "source": "BlockchainRecording_TX_INC_U1",
+      "target": "UpdateIncorporation_U1",
+      "relation": "wasInformedBy",
+      "representation": "proposed",
+      "scenario_id": "network_delay"
+    },
+    {
+      "source": "BlockchainRecording_TX_RCV_U1",
+      "target": "Coordinator",
+      "relation": "wasAssociatedWith",
+      "representation": "proposed",
+      "scenario_id": "network_delay"
+    },
+    {
+      "source": "BlockchainRecording_TX_RCV_U1",
+      "target": "UpdateReception_U1",
+      "relation": "wasInformedBy",
+      "representation": "proposed",
+      "scenario_id": "network_delay"
+    },
+    {
+      "source": "BlockchainRecording_TX_SUB_U1",
+      "target": "HospitalA",
+      "relation": "wasAssociatedWith",
+      "representation": "proposed",
+      "scenario_id": "network_delay"
+    },
+    {
+      "source": "BlockchainRecording_TX_SUB_U1",
+      "target": "UpdateSubmission_U1",
+      "relation": "wasInformedBy",
+      "representation": "proposed",
+      "scenario_id": "network_delay"
+    },
+    {
+      "source": "GM2",
+      "target": "GM1",
+      "relation": "wasDerivedFrom",
+      "representation": "proposed",
+      "scenario_id": "network_delay"
+    },
+    {
+      "source": "GM3",
+      "target": "GM2",
+      "relation": "wasDerivedFrom",
+      "representation": "proposed",
+      "scenario_id": "network_delay"
+    },
+    {
+      "source": "GM4",
+      "target": "GM3",
+      "relation": "wasDerivedFrom",
+      "representation": "proposed",
+      "scenario_id": "network_delay"
+    },
+    {
+      "source": "GM4",
+      "target": "Aggregation_A4",
+      "relation": "wasGeneratedBy",
+      "representation": "proposed",
+      "scenario_id": "network_delay"
+    },
+    {
+      "source": "GM5",
+      "target": "GM4",
+      "relation": "wasDerivedFrom",
+      "representation": "proposed",
+      "scenario_id": "network_delay"
+    },
+    {
+      "source": "GM6",
+      "target": "GM5",
+      "relation": "wasDerivedFrom",
+      "representation": "proposed",
+      "scenario_id": "network_delay"
+    },
+    {
+      "source": "GlobalModelGeneration_GM4",
+      "target": "Coordinator",
+      "relation": "wasAssociatedWith",
+      "representation": "proposed",
+      "scenario_id": "network_delay"
+    },
+    {
+      "source": "GlobalModelGeneration_GM4",
+      "target": "Aggregation_A4",
+      "relation": "wasInformedBy",
+      "representation": "proposed",
+      "scenario_id": "network_delay"
+    },
+    {
+      "source": "LocalTraining_U1",
+      "target": "State_training_end",
+      "relation": "observedState",
+      "representation": "proposed",
+      "scenario_id": "network_delay"
+    },
+    {
+      "source": "LocalTraining_U1",
+      "target": "State_training_start",
+      "relation": "observedState",
+      "representation": "proposed",
+      "scenario_id": "network_delay"
+    },
+    {
+      "source": "LocalTraining_U1",
+      "target": "GM1",
+      "relation": "used",
+      "representation": "proposed",
+      "scenario_id": "network_delay"
+    },
+    {
+      "source": "LocalTraining_U1",
+      "target": "HospitalA",
+      "relation": "wasAssociatedWith",
+      "representation": "proposed",
+      "scenario_id": "network_delay"
+    },
+    {
+      "source": "TX_ACC_U1",
+      "target": "BLOCK_31",
+      "relation": "includedIn",
+      "representation": "proposed",
+      "scenario_id": "network_delay"
+    },
+    {
+      "source": "TX_ACC_U1",
+      "target": "BlockchainRecording_TX_ACC_U1",
+      "relation": "wasGeneratedBy",
+      "representation": "proposed",
+      "scenario_id": "network_delay"
+    },
+    {
+      "source": "TX_AGG_A4",
+      "target": "BLOCK_32",
+      "relation": "includedIn",
+      "representation": "proposed",
+      "scenario_id": "network_delay"
+    },
+    {
+      "source": "TX_AGG_A4",
+      "target": "BlockchainRecording_TX_AGG_A4",
+      "relation": "wasGeneratedBy",
+      "representation": "proposed",
+      "scenario_id": "network_delay"
+    },
+    {
+      "source": "TX_INC_U1",
+      "target": "BLOCK_32",
+      "relation": "includedIn",
+      "representation": "proposed",
+      "scenario_id": "network_delay"
+    },
+    {
+      "source": "TX_INC_U1",
+      "target": "BlockchainRecording_TX_INC_U1",
+      "relation": "wasGeneratedBy",
+      "representation": "proposed",
+      "scenario_id": "network_delay"
+    },
+    {
+      "source": "TX_RCV_U1",
+      "target": "BLOCK_30",
+      "relation": "includedIn",
+      "representation": "proposed",
+      "scenario_id": "network_delay"
+    },
+    {
+      "source": "TX_RCV_U1",
+      "target": "BlockchainRecording_TX_RCV_U1",
+      "relation": "wasGeneratedBy",
+      "representation": "proposed",
+      "scenario_id": "network_delay"
+    },
+    {
+      "source": "TX_SUB_U1",
+      "target": "BLOCK_6",
+      "relation": "includedIn",
+      "representation": "proposed",
+      "scenario_id": "network_delay"
+    },
+    {
+      "source": "TX_SUB_U1",
+      "target": "BlockchainRecording_TX_SUB_U1",
+      "relation": "wasGeneratedBy",
+      "representation": "proposed",
+      "scenario_id": "network_delay"
+    },
+    {
+      "source": "U1",
+      "target": "HospitalA",
+      "relation": "wasAttributedTo",
+      "representation": "proposed",
+      "scenario_id": "network_delay"
+    },
+    {
+      "source": "U1",
+      "target": "LocalTraining_U1",
+      "relation": "wasGeneratedBy",
+      "representation": "proposed",
+      "scenario_id": "network_delay"
+    },
+    {
+      "source": "U1",
+      "target": "UpdateGeneration_U1",
+      "relation": "wasGeneratedBy",
+      "representation": "proposed",
+      "scenario_id": "network_delay"
+    },
+    {
+      "source": "UpdateAcceptance_U1",
+      "target": "State_acceptance",
+      "relation": "observedState",
+      "representation": "proposed",
+      "scenario_id": "network_delay"
+    },
+    {
+      "source": "UpdateAcceptance_U1",
+      "target": "TX_ACC_U1",
+      "relation": "recordedIn",
+      "representation": "proposed",
+      "scenario_id": "network_delay"
+    },
+    {
+      "source": "UpdateAcceptance_U1",
+      "target": "U1",
+      "relation": "used",
+      "representation": "proposed",
+      "scenario_id": "network_delay"
+    },
+    {
+      "source": "UpdateAcceptance_U1",
+      "target": "Coordinator",
+      "relation": "wasAssociatedWith",
+      "representation": "proposed",
+      "scenario_id": "network_delay"
+    },
+    {
+      "source": "UpdateAcceptance_U1",
+      "target": "UpdateReception_U1",
+      "relation": "wasInformedBy",
+      "representation": "proposed",
+      "scenario_id": "network_delay"
+    },
+    {
+      "source": "UpdateGeneration_U1",
+      "target": "HospitalA",
+      "relation": "wasAssociatedWith",
+      "representation": "proposed",
+      "scenario_id": "network_delay"
+    },
+    {
+      "source": "UpdateGeneration_U1",
+      "target": "LocalTraining_U1",
+      "relation": "wasInformedBy",
+      "representation": "proposed",
+      "scenario_id": "network_delay"
+    },
+    {
+      "source": "UpdateIncorporation_U1",
+      "target": "State_incorporation",
+      "relation": "observedState",
+      "representation": "proposed",
+      "scenario_id": "network_delay"
+    },
+    {
+      "source": "UpdateIncorporation_U1",
+      "target": "TX_INC_U1",
+      "relation": "recordedIn",
+      "representation": "proposed",
+      "scenario_id": "network_delay"
+    },
+    {
+      "source": "UpdateIncorporation_U1",
+      "target": "U1",
+      "relation": "used",
+      "representation": "proposed",
+      "scenario_id": "network_delay"
+    },
+    {
+      "source": "UpdateIncorporation_U1",
+      "target": "Coordinator",
+      "relation": "wasAssociatedWith",
+      "representation": "proposed",
+      "scenario_id": "network_delay"
+    },
+    {
+      "source": "UpdateIncorporation_U1",
+      "target": "UpdateAcceptance_U1",
+      "relation": "wasInformedBy",
+      "representation": "proposed",
+      "scenario_id": "network_delay"
+    },
+    {
+      "source": "UpdateReception_U1",
+      "target": "State_reception",
+      "relation": "observedState",
+      "representation": "proposed",
+      "scenario_id": "network_delay"
+    },
+    {
+      "source": "UpdateReception_U1",
+      "target": "TX_RCV_U1",
+      "relation": "recordedIn",
+      "representation": "proposed",
+      "scenario_id": "network_delay"
+    },
+    {
+      "source": "UpdateReception_U1",
+      "target": "U1",
+      "relation": "used",
+      "representation": "proposed",
+      "scenario_id": "network_delay"
+    },
+    {
+      "source": "UpdateReception_U1",
+      "target": "Coordinator",
+      "relation": "wasAssociatedWith",
+      "representation": "proposed",
+      "scenario_id": "network_delay"
+    },
+    {
+      "source": "UpdateReception_U1",
+      "target": "UpdateSubmission_U1",
+      "relation": "wasInformedBy",
+      "representation": "proposed",
+      "scenario_id": "network_delay"
+    },
+    {
+      "source": "UpdateSubmission_U1",
+      "target": "State_submission",
+      "relation": "observedState",
+      "representation": "proposed",
+      "scenario_id": "network_delay"
+    },
+    {
+      "source": "UpdateSubmission_U1",
+      "target": "TX_SUB_U1",
+      "relation": "recordedIn",
+      "representation": "proposed",
+      "scenario_id": "network_delay"
+    },
+    {
+      "source": "UpdateSubmission_U1",
+      "target": "U1",
+      "relation": "used",
+      "representation": "proposed",
+      "scenario_id": "network_delay"
+    },
+    {
+      "source": "UpdateSubmission_U1",
+      "target": "HospitalA",
+      "relation": "wasAssociatedWith",
+      "representation": "proposed",
+      "scenario_id": "network_delay"
+    },
+    {
+      "source": "UpdateSubmission_U1",
+      "target": "UpdateGeneration_U1",
+      "relation": "wasInformedBy",
+      "representation": "proposed",
+      "scenario_id": "network_delay"
+    }
+  ]
+}

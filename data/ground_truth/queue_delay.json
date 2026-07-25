@@ -1,0 +1,96 @@
+{
+  "acceptance_block": "BLOCK_8",
+  "acceptance_result": "accepted",
+  "acceptance_time": 8,
+  "acceptance_transaction": "TX_ACC_U1",
+  "aggregation_block": "BLOCK_32",
+  "aggregation_id": "A4",
+  "aggregation_round": 4,
+  "aggregation_time": 32,
+  "aggregation_transaction": "TX_AGG_A4",
+  "base_model": "GM1",
+  "base_model_version": 1,
+  "client_id": "HospitalA",
+  "co_contributors": [
+    "HospitalB",
+    "HospitalC"
+  ],
+  "commit_round": 2,
+  "coordinator_id": "Coordinator",
+  "descendant_models": [
+    "GM5",
+    "GM6"
+  ],
+  "description": "HospitalA downloads GM1 at t=1, finishes training at t=5 and submits at t=6 while the current model is still GM1. The coordinator receives the update at t=7 and accepts it at t=8, still on GM1. The update then waits in the accepted queue. Other updates drive the system to GM2 and GM3. Only at t=32 is the update incorporated into aggregation A4, which produces GM4.",
+  "distribution_block": "BLOCK_33",
+  "distribution_transaction": "TX_DIST_GM4",
+  "global_model_timeline": [
+    {
+      "created_at": 0,
+      "derived_from": null,
+      "model_id": "GM1",
+      "round": 1,
+      "version": 1
+    },
+    {
+      "created_at": 10,
+      "derived_from": "GM1",
+      "model_id": "GM2",
+      "round": 2,
+      "version": 2
+    },
+    {
+      "created_at": 20,
+      "derived_from": "GM2",
+      "model_id": "GM3",
+      "round": 3,
+      "version": 3
+    },
+    {
+      "created_at": 32,
+      "derived_from": "GM3",
+      "model_id": "GM4",
+      "round": 4,
+      "version": 4
+    },
+    {
+      "created_at": 40,
+      "derived_from": "GM4",
+      "model_id": "GM5",
+      "round": 5,
+      "version": 5
+    },
+    {
+      "created_at": 50,
+      "derived_from": "GM5",
+      "model_id": "GM6",
+      "round": 6,
+      "version": 6
+    }
+  ],
+  "incorporation_block": "BLOCK_32",
+  "incorporation_time": 32,
+  "incorporation_transaction": "TX_INC_U1",
+  "model_at_acceptance": "GM1",
+  "model_at_incorporation": "GM3",
+  "model_at_reception": "GM1",
+  "model_at_submission": "GM1",
+  "model_at_training_end": "GM1",
+  "model_at_training_start": "GM1",
+  "output_model": "GM4",
+  "partial_aggregation_block": "BLOCK_31",
+  "partial_aggregation_transaction": "TX_PAGG_A4",
+  "reception_block": "BLOCK_7",
+  "reception_time": 7,
+  "reception_transaction": "TX_RCV_U1",
+  "scenario_id": "queue_delay",
+  "stale_cause": "aggregation_queue_delay",
+  "stale_stage": "after_acceptance_before_incorporation",
+  "submission_block": "BLOCK_6",
+  "submission_time": 6,
+  "submission_transaction": "TX_SUB_U1",
+  "training_end_time": 5,
+  "training_start_time": 1,
+  "update_id": "U1",
+  "update_weight": 0.25
+}
