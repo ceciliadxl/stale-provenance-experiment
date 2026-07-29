@@ -1,5 +1,8 @@
 # Experiment A: Provenance Representation Capability Evaluation
 
+**For advisor / implementation review (中文):** [docs/IMPLEMENTATION_CN.md](docs/IMPLEMENTATION_CN.md)  
+**GitHub upload steps:** [docs/GITHUB.md](docs/GITHUB.md)
+
 This project evaluates whether a federated-learning **provenance
 representation** carries enough information to trace a *stale update* through
 its lifecycle. It runs no federated training, uses no medical data, no real
