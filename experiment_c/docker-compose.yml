@@ -1,0 +1,66 @@
+services:
+  coordinator:
+    build:
+      context: ..
+      dockerfile: experiment_c/docker/Dockerfile
+    command: ["python", "-m", "experiment_c.coordinator_service"]
+    volumes:
+      - ./docker_results:/results
+    networks: [flnet]
+
+  hospital_a:
+    build:
+      context: ..
+      dockerfile: experiment_c/docker/Dockerfile
+    command: ["python", "-m", "experiment_c.client_service"]
+    environment:
+      CLIENT_ID: HospitalA
+      CLIENT_INDEX: "0"
+      SAMPLES: "768"
+      NETEM_DELAY: 80ms
+      NETEM_JITTER: 25ms
+      NETEM_RATE: 8mbit
+    cpus: 0.40
+    cap_add: [NET_ADMIN]
+    volumes:
+      - ../experiment_b/runtime_data:/data:ro
+      - ./docker_results:/results
+    depends_on: [coordinator]
+    networks: [flnet]
+
+  hospital_b:
+    extends: hospital_a
+    environment:
+      CLIENT_ID: HospitalB
+      CLIENT_INDEX: "1"
+      SAMPLES: "128"
+      NETEM_DELAY: 10ms
+      NETEM_JITTER: 2ms
+      NETEM_RATE: 100mbit
+    cpus: 1.00
+
+  hospital_c:
+    extends: hospital_a
+    environment:
+      CLIENT_ID: HospitalC
+      CLIENT_INDEX: "2"
+      SAMPLES: "256"
+      NETEM_DELAY: 35ms
+      NETEM_JITTER: 10ms
+      NETEM_RATE: 30mbit
+    cpus: 0.70
+
+  hospital_d:
+    extends: hospital_a
+    environment:
+      CLIENT_ID: HospitalD
+      CLIENT_INDEX: "3"
+      SAMPLES: "384"
+      NETEM_DELAY: 60ms
+      NETEM_JITTER: 20ms
+      NETEM_RATE: 15mbit
+      NETEM_LOSS: 0.2%
+    cpus: 0.55
+
+networks:
+  flnet: {}

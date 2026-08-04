@@ -1,4 +1,0 @@
-scenario_id,training_start_model,training_end_model,submission_model,reception_model,acceptance_model,incorporation_model,derived_stale_stage,derived_stale_cause
-training_delay,GM1,GM3,GM3,GM3,GM3,GM3,during_training,slow_local_training
-network_delay,GM1,GM1,GM1,GM3,GM3,GM3,during_transmission,network_delay
-queue_delay,GM1,GM1,GM1,GM1,GM1,GM3,after_acceptance_before_incorporation,aggregation_queue_delay

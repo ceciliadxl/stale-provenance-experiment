@@ -1,32 +1,46 @@
-"""Consistency checks for the generated independent-process results."""
-
+import csv
 from pathlib import Path
 
-import pandas as pd
+
+ROOT = Path(__file__).parents[1]
 
 
-ROOT = Path(__file__).resolve().parents[1] / "experiment_c" / "distributed_results"
+def test_docker_trials_are_complete() -> None:
+    path = ROOT / "experiment_c" / "docker_trials" / "all_trials_updates.csv"
+    with path.open(newline="") as handle:
+        rows = list(csv.DictReader(handle))
+    assert len(rows) == 120
+    assert {int(row["trial"]) for row in rows} == set(range(1, 11))
+    assert sum(row["is_stale"] == "True" for row in rows) == 47
 
 
-def test_experiment_c_runtime_stages_and_process_isolation() -> None:
-    stages = pd.read_csv(ROOT / "distributed_stale_stages.csv").set_index("scenario_id")
-    assert stages.loc["training_delay", "derived_stale_stage"] == "during_training"
-    assert stages.loc["network_delay", "derived_stale_stage"] == "during_transmission"
-    assert (
-        stages.loc["queue_delay", "derived_stale_stage"]
-        == "after_acceptance_before_incorporation"
-    )
-    metrics = pd.read_csv(ROOT / "distributed_metrics.csv")
-    assert (metrics["independent_processes"] >= 4).all()
-    assert (~metrics["coordinator_has_client_dataloader"]).all()
-    assert metrics["http_model_upload"].all()
-    assert (metrics["distinct_global_models"] == 6).all()
-    assert metrics["ledger_verified"].all()
+def test_docker_results_were_not_prelabelled() -> None:
+    client = (ROOT / "experiment_c" / "client.py").read_text()
+    assert "delay_per_batch=0.0" in client
+    assert "stale_stage" not in client
+    assert "is_stale" not in client
 
 
-def test_experiment_c_proposed_answers_all_queries_directly() -> None:
-    results = pd.read_csv(ROOT / "distributed_query_results.csv")
-    proposed = results[results["representation"] == "proposed"]
-    assert len(proposed) == 21
-    assert proposed["is_correct"].all()
-    assert (proposed["status"] == "DIRECT").all()
+def test_each_update_was_incorporated() -> None:
+    path = ROOT / "experiment_c" / "docker_trials" / "all_trials_updates.csv"
+    with path.open(newline="") as handle:
+        rows = list(csv.DictReader(handle))
+    assert all(row["incorporated_version"] for row in rows)
+
+
+def test_provenance_queries_match_runtime_audit() -> None:
+    path = ROOT / "experiment_c" / "docker_trials" / "provenance_query_results.csv"
+    with path.open(newline="") as handle:
+        rows = list(csv.DictReader(handle))
+    assert len(rows) == 840
+    assert all(row["correct"] == "True" for row in rows)
+
+
+def test_missing_evidence_is_exposed() -> None:
+    path = ROOT / "experiment_c" / "docker_trials" / "missing_event_results.csv"
+    with path.open(newline="") as handle:
+        rows = {row["case"]: row for row in csv.DictReader(handle)}
+    assert rows["complete"]["evidence_complete"] == "True"
+    assert rows["missing_download"]["stale_detection_answer"] == ""
+    assert rows["missing_training_end"]["stage_answer"] == ""
+    assert rows["missing_training_end"]["evidence_complete"] == "False"

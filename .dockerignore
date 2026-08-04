@@ -1,0 +1,8 @@
+.git
+.venv
+**/__pycache__
+**/runtime_data
+**/runtime_results
+**/distributed_results
+experiment_d/results
+experiment_d/docker_results

@@ -1,0 +1,13 @@
+client_id,update_id,samples,cpu_limit,network_profile,base_version,training_end_version,received_version,incorporated_version,version_lag,is_stale,stale_stage,training_duration_ms
+HospitalB,HospitalB_U1,128,1.0,"10±2 ms, 100 Mbit/s",1,1,1,2,0,False,not_stale,8.161
+HospitalC,HospitalC_U1,256,0.7,"35±10 ms, 30 Mbit/s",1,1,1,2,0,False,not_stale,7.451
+HospitalB,HospitalB_U2,128,1.0,"10±2 ms, 100 Mbit/s",2,2,2,3,0,False,not_stale,4.732
+HospitalC,HospitalC_U2,256,0.7,"35±10 ms, 30 Mbit/s",2,2,2,3,0,False,not_stale,6.461
+HospitalD,HospitalD_U1,384,0.55,"60±20 ms, 15 Mbit/s",2,2,3,4,1,True,after_training_before_reception,13.717
+HospitalB,HospitalB_U3,128,1.0,"10±2 ms, 100 Mbit/s",3,3,3,4,0,False,not_stale,5.749
+HospitalC,HospitalC_U3,256,0.7,"35±10 ms, 30 Mbit/s",3,4,4,5,1,True,during_training,9.278
+HospitalA,HospitalA_U1,768,0.4,"80±25 ms, 8 Mbit/s",3,4,4,5,1,True,during_training,25.295
+HospitalD,HospitalD_U2,384,0.55,"60±20 ms, 15 Mbit/s",4,4,5,6,1,True,after_training_before_reception,9.44
+HospitalD,HospitalD_U3,384,0.55,"60±20 ms, 15 Mbit/s",5,5,5,6,0,False,not_stale,23.888
+HospitalA,HospitalA_U2,768,0.4,"80±25 ms, 8 Mbit/s",5,5,6,7,1,True,after_training_before_reception,110.847
+HospitalA,HospitalA_U3,768,0.4,"80±25 ms, 8 Mbit/s",6,6,6,7,0,False,not_stale,84.139

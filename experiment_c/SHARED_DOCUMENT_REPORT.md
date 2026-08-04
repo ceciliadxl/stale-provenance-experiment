@@ -1,110 +1,120 @@
-# Experiment C: Runtime Validation in an Independent-Process Federated-Learning Prototype
+# Experiment C: Unscripted Runtime Evaluation in a Heterogeneous Docker-Based Federated Learning Environment
 
-## Short introduction
+## Introduction
 
-Experiment A evaluated whether each provenance representation retained enough
-information to answer stale-update tracing questions over controlled synthetic
-histories. Experiment C extends that evaluation to runtime-generated data. It
-tests whether the proposed provenance model can be captured automatically while
-federated learning is executing, rather than being constructed from a
-pre-scripted timeline.
+Experiment A evaluated whether different provenance representations retained
+enough information to answer stale-update tracing questions. Experiment B then
+showed that the proposed provenance events could be captured during real
+PyTorch training, although its training, transmission, and queue-delay cases
+were deliberately orchestrated. Experiment C removes this predefined stale
+update script. Its purpose is to evaluate whether stale updates emerge during
+free asynchronous federated learning under heterogeneous computation, data,
+and network conditions, and whether the proposed provenance records can detect
+and explain them after execution.
 
-The prototype uses PyTorch and MNIST. HospitalA, HospitalB, HospitalC, and the
-coordinator run in separate operating-system processes. Each hospital creates
-only its assigned MNIST DataLoader, performs local training, and uploads model
-parameters over HTTP. The coordinator has no client DataLoader and performs
-only update management and FedAvg aggregation. Runtime events are recorded
-automatically and bound to transactions and blocks in a hash-chained simulated
-ledger.
+## Experimental Method
 
-## Experimental method
+The experiment ran four independent Linux client containers and one
+coordinator container using Docker Desktop. Every client executed the same
+workflow: download the latest global model, train locally on its MNIST
+partition with PyTorch, and upload the resulting parameters immediately. The
+client code did not contain a fixed sleep used to create staleness and did not
+assign a stale label, stale stage, or expected outcome to any client or update.
 
-Three controlled runtime interventions generate stale updates at different
-lifecycle stages:
+The coordinator applied one uniform rule to all clients: it performed FedAvg
+after receiving two updates. Each client waited for the global version to
+advance before beginning its next local update. Docker CPU quotas and Linux
+traffic control created heterogeneous runtime conditions.
 
-| Scenario | Runtime intervention | Evidence used to derive the stale stage |
-| --- | --- | --- |
-| Training delay | HospitalA performs slowed local training while HospitalB/C advance the global model | Model changes from GM1 at training start to GM3 at training completion |
-| Network delay | HospitalA records submission, but its HTTP weight upload is held while HospitalB/C advance the model | Model changes from GM1 at submission to GM3 at coordinator reception |
-| Queue delay | The coordinator receives and accepts U1, but U1 remains pending while other updates advance the model | Model changes from GM1 at acceptance to GM3 at incorporation |
+| Client | MNIST samples | CPU quota | Network profile |
+|---|---:|---:|---|
+| Hospital A | 768 | 0.40 CPU | 80 ± 25 ms, 8 Mbit/s |
+| Hospital B | 128 | 1.00 CPU | 10 ± 2 ms, 100 Mbit/s |
+| Hospital C | 256 | 0.70 CPU | 35 ± 10 ms, 30 Mbit/s |
+| Hospital D | 384 | 0.55 CPU | 60 ± 20 ms, 15 Mbit/s, 0.2% loss |
 
-The scenario name is not used as the ground-truth answer. Logs written by the
-independent client and coordinator processes are merged by monotonic runtime
-timestamp. The stale stage is derived from the first adjacent lifecycle
-checkpoints at which the observed global model changes.
+The same declared configuration was executed ten times. Each trial generated
+twelve local updates, producing 120 updates in total. Staleness was determined
+only after execution by comparing the global model used for local training
+with the model current when the coordinator received the update.
 
-The proposed graph is generated only from captured runtime provenance events.
-The Q1-Q7 query engine reads this graph and does not read the execution truth.
-After answering, each result is compared with the runtime-derived ground truth.
-FLCSP-style, ORBITCHAIN-style, and Bassa-ML-style graphs are also projected from
-the same runtime truth using the information explicitly supported by their
-published representations. These baselines are representation-level
-projections, not full deployments of the original systems.
+## Runtime Results
 
-## Runtime evidence
+The ten trials produced 47 stale updates out of 120 updates, corresponding to
+39.2%. Individual trials produced between four and five stale updates, with a
+mean of 4.7. Of the 47 stale updates, 27 became stale while local training was
+still taking place and 20 became stale after training but before coordinator
+reception.
 
-Each scenario used separate client and coordinator process instances, HTTP
-model upload, and six distinct global-model parameter checksums. The
-coordinator had no access to a client DataLoader. All three ledger chains passed
-hash verification.
+| Metric | Result |
+|---|---:|
+| Independent trials | 10 |
+| Runtime updates | 120 |
+| Stale updates | 47 |
+| Stale-update proportion | 39.2% |
+| Mean stale updates per trial | 4.7 |
+| Range per trial | 4–5 |
+| Became stale during training | 27 |
+| Became stale before reception | 20 |
 
-| Scenario | Runtime | Distinct process instances | HTTP upload | Coordinator has client data | Distinct global models | Ledger verified |
-| --- | ---: | ---: | --- | --- | ---: | --- |
-| Training delay | 11.71 s | 10 | Yes | No | 6 | Yes |
-| Network delay | 10.98 s | 10 | Yes | No | 6 | Yes |
-| Queue delay | 8.12 s | 10 | Yes | No | 6 | Yes |
+Hospital D produced 25 stale updates, Hospital A produced 14, Hospital C
+produced 8, and Hospital B produced none. These counts were not encoded in the
+client or coordinator logic. They emerged from training time, resource
+allocation, container scheduling, and message arrival order.
 
-There are four process roles: three hospitals and one coordinator. HospitalB
-and HospitalC use new process instances in each training round, which is why a
-complete scenario contains ten distinct process IDs.
+## Provenance Tracing Evaluation
 
-## Q1-Q7 results
+Seven tracing questions (C1–C7) were evaluated for every runtime update. They
+identified the originating client, base global model, stale status, version
+lag, stale lifecycle stage, incorporating global model, and evidence
+completeness. This produced 840 answers, which were checked against the client
+execution records and coordinator audit log.
 
-Across three scenarios and seven queries, the automatically captured proposed
-graph answered all 21 query instances directly and correctly.
+| Metric | Result |
+|---|---:|
+| Tracing answers | 840 |
+| Correct answers | 840 |
+| True positives / true negatives | 47 / 73 |
+| False positives / false negatives | 0 / 0 |
+| Detection precision / recall | 100% / 100% |
+| Stale-stage accuracy | 100% |
+| Mean C1–C7 query time per update | 0.0007 ms |
+| Raw runtime record storage | 158,698 bytes |
+| Raw storage per update | 1,322.5 bytes |
 
-| Representation | DIRECT | INFERRED | AMBIGUOUS | UNAVAILABLE | Correct |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| FLCSP-style | 9 | 0 | 3 | 9 | 9/21 |
-| ORBITCHAIN-style | 3 | 12 | 3 | 3 | 9/21 |
-| Bassa-ML-style | 6 | 3 | 3 | 9 | 9/21 |
-| Proposed | 21 | 0 | 0 | 0 | 21/21 |
+The 100% result has a limited interpretation: when all required runtime events
+were captured in these trials, the provenance answers agreed with the audit
+records from the same executions. It does not demonstrate 100% accuracy in all
+federated learning environments. The reported query time covers in-memory
+lookup after indexing and excludes training, transmission, file loading, and
+graph-construction time.
 
-The baseline representations preserved useful model, participant,
-aggregation, or ledger information, but did not preserve the complete set of
-lifecycle-specific model-state observations required to distinguish all three
-stale-update formation stages. In particular, Bassa-ML provided model-level
-and block-level auditability through Model Cards and ledger records, but did
-not separately preserve the global model observed at submission, acceptance,
-and incorporation.
+## Missing-Evidence Evaluation
+
+The evaluation also removed critical events from copies of the captured
+records. When the model-download event was removed, the method could no longer
+determine the base model or reliably decide whether the update was stale. When
+the training-completion event was removed, it could still determine that the
+update was stale from the base and reception versions, but it could not locate
+the stage in which staleness arose. In both cases, evidence completeness was
+reported as false rather than producing an unsupported definite answer.
+
+This establishes an explicit failure boundary: the diagnostic resolution of
+the method depends on successful capture of lifecycle checkpoints. Missing
+events should produce an unavailable or incomplete result, not a fabricated
+explanation.
 
 ## Conclusion
 
-The experiment provides runtime evidence that the proposed lifecycle-oriented
-provenance model is both capturable and sufficient for post-inconsistency
-tracing. Explicit submission, reception, acceptance, and incorporation events,
-together with the global model observed at each checkpoint, enabled the query
-engine to identify whether U1 became stale during local training, model
-transmission, or the accepted-update queue. Explicit cross-round derivation
-supported downstream-model tracing, and event-to-transaction-to-block bindings
-supported evidence queries.
+Experiment C moves the evaluation beyond predefined delay scripts. Stale
+updates emerged from free asynchronous execution under heterogeneous Docker
+CPU and Linux network conditions, and the captured provenance reconstructed
+their origin, version lag, lifecycle stage, and incorporation path when the
+required evidence was complete. The experiment therefore provides evidence of
+runtime feasibility and diagnostic usefulness under the tested conditions.
 
-The result therefore extends the representation-level conclusion from
-Experiment A: the proposed fields are not only sufficient in a synthetic graph,
-but can also be captured automatically during independent-process PyTorch
-federated-learning execution and used to recover the actual runtime history.
-
-## Limitations and next validation
-
-All processes currently run on one physical computer and communicate through
-localhost HTTP. The network-delay scenario uses a controlled hold between
-submission recording and model-weight upload; it is not an operating-system
-packet-level delay. The ledger is a local hash-chained simulated ledger rather
-than a deployed permissioned blockchain consensus network. The current runs
-also do not establish large-scale performance or provenance-capture overhead.
-
-The next validation should add collector-disabled control runs, repeated trials
-with multiple seeds, larger client/round counts, packet-level network emulation,
-and runtime fault injection. Fault-injection tests should verify graceful
-degradation: missing or conflicting evidence must cause affected queries to
-become AMBIGUOUS or UNAVAILABLE rather than return a false DIRECT answer.
+The evaluation remains a controlled prototype on one physical Mac using
+Docker Desktop and MNIST. It is not a deployment across real hospitals, a real
+wide-area network, or a production blockchain. Further work should vary client
+scale and resource profiles, test dishonest records and process failures, and
+measure end-to-end graph-construction and blockchain overhead.

@@ -1,4 +1,4 @@
-# Stale-Update Provenance: Experiments A and B
+# Stale-Update Provenance: Experiments A, B and D
 
 Post-hoc tracing of **stale FL updates** via provenance **representations** (not FL training).
 
@@ -28,23 +28,25 @@ capture, and a hash-chained simulated ledger.
 
 **Core code:** `src/query_engine.py` (answers: DIRECT / INFERRED / AMBIGUOUS / UNAVAILABLE), `src/indistinguishability.py`, `src/evaluator.py`, CLI `main.py`.
 
-**Tests:** 33 pytest cases in `tests/`.
+Experiment C is the free-asynchronous Docker evaluation. It uses four client
+containers with heterogeneous CPU, data and Linux network profiles. No client,
+update, stale stage or sleep duration is preassigned.
 
 ## Run
 
 ```bash
 pip install -r requirements.txt
 python main.py all
-python -m experimet_b.runtime_main
-python -m experiment_c.distributed_main
+python -m experiment_b.distributed_main
+python -m experiment_c.repeat_docker
+python -m experiment_c.evaluate_provenance
 python -m pytest -q
 ```
 
 Outputs: `results/query_results.csv`, `query_coverage.csv`, `indistinguishable_pairs.csv`, `ablation_results.csv`, `inference_rules.csv`, `experiment_report.md`, `concise_result_section.md`.
 
-Experiment B outputs are kept separately under `experimet_b/runtime_results/`.
-The independent-process upgrade is Experiment C under `experiment_c/`, with
-results in `experiment_c/distributed_results/`.
+Experiment B is under `experiment_b/`, with results in
+`experiment_b/distributed_results/`.
 
 - `runtime_query_results.csv`: FLCSP, ORBITCHAIN, Bassa-ML and proposed Q1-Q7 results;
 - `runtime_stale_stage_derivation.csv`: checkpoint models used to derive truth;
@@ -58,7 +60,7 @@ results in `experiment_c/distributed_results/`.
 ```
 data/{ground_truth,generated}/   src/{schemas,scenarios,graph_builder,query_engine,
                                    indistinguishability,evaluator,projections/}
-main.py  experimet_b/  experiment_c/  tests/  results/
+main.py  experiment_b/  experiment_c/  tests/  results/
 tools/view_graph.py
 ```
 

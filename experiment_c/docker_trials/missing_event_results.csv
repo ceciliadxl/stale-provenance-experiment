@@ -1,0 +1,4 @@
+case,base_model_answer,stale_detection_answer,stage_answer,evidence_complete
+complete,2,True,after_training_before_reception,True
+missing_download,,,,False
+missing_training_end,2,True,,False
