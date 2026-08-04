@@ -23,10 +23,11 @@ from typing import Any
 # Vocabulary
 # --------------------------------------------------------------------------- #
 class Representation(str, Enum):
-    """The three representation-level abstractions compared in the experiment."""
+    """The representation-level abstractions compared in the experiment."""
 
     FLCSP_STYLE = "flcsp_style"
     ORBITCHAIN_STYLE = "orbitchain_style"
+    BASSA_ML_STYLE = "bassa_ml_style"
     PROPOSED = "proposed"
 
     @property
@@ -35,6 +36,7 @@ class Representation(str, Enum):
         return {
             "flcsp_style": "FLCSP-style representation",
             "orbitchain_style": "ORBITCHAIN-style representation",
+            "bassa_ml_style": "Bassa-ML-style representation",
             "proposed": "Proposed representation",
         }[self.value]
 
@@ -56,6 +58,7 @@ class Subtype(str, Enum):
     MODEL_STATE_SNAPSHOT = "ModelStateSnapshot"
     TRANSACTION = "Transaction"
     BLOCK = "Block"
+    MODEL_CARD = "ModelCard"
 
     # Activities
     LOCAL_TRAINING = "LocalTraining"
@@ -92,6 +95,7 @@ class Relation(str, Enum):
     RECORDED_IN = "recordedIn"
     INCLUDED_IN = "includedIn"
     HAD_CONTRIBUTOR = "hadContributor"
+    DESCRIBES = "describes"
 
 
 class LifecyclePhase(str, Enum):

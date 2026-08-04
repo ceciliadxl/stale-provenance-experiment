@@ -1,0 +1,4 @@
+scenario_id,runtime_seconds,captured_events,capture_completeness,ledger_records,ledger_verified,distinct_model_checksums,graph_nodes,graph_edges,storage_bytes,correct_queries,total_queries,mean_query_latency_ms
+training_delay,0.764309,17,1.0,5,True,6,34,44,57273,7,7,0.12775
+network_delay,0.06559,17,1.0,5,True,6,34,44,56938,7,7,0.106244
+queue_delay,0.066286,17,1.0,5,True,6,34,44,56299,7,7,0.051071

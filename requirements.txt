@@ -6,3 +6,7 @@ pytest>=7.4
 
 # Optional: only used to draw results/query_coverage.png
 matplotlib>=3.8
+
+# Experiment B -- runtime PyTorch FL validation
+torch>=2.13
+torchvision>=0.28

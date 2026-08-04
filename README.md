@@ -1,16 +1,21 @@
-# Experiment A: Stale-Update Provenance (Representation Evaluation)
+# Stale-Update Provenance: Experiments A and B
 
 Post-hoc tracing of **stale FL updates** via provenance **representations** (not FL training).
 
+Experiment A is the controlled representation evaluation described below.
+Experiment B is a runtime validation with real PyTorch/MNIST local training,
+FedAvg, localhost HTTP upload, a coordinator queue, automatic provenance
+capture, and a hash-chained simulated ledger.
+
 ## Technical scope
 
-**Pipeline:** synthetic ground truth → three graph projections → shared query engine (Q1–Q7) → indistinguishability + ablation → CSV/report.
+**Pipeline:** synthetic ground truth → four graph projections → shared query engine (Q1–Q7) → indistinguishability + ablation → CSV/report.
 
 **Stack:** Python 3.11+, NetworkX (`MultiDiGraph`), pandas, pytest, matplotlib (optional). JSON/JSONL on disk.
 
-**Not used:** PyTorch, TensorFlow, FL frameworks, real datasets, Neo4j, real blockchain, networking/multiprocess. Time = integer ticks; TX/block IDs are simulated strings.
+**Experiment A does not use:** PyTorch, real datasets, real blockchain or networking. Time = integer ticks.
 
-**Data:** three hand-built scenarios in `data/ground_truth/` (`src/scenarios.py`); nine projected graphs in `data/generated/`.
+**Data:** three hand-built scenarios in `data/ground_truth/` (`src/scenarios.py`); twelve projected graphs in `data/generated/`.
 
 **Representations** (same ground truth, different projections):
 
@@ -18,6 +23,7 @@ Post-hoc tracing of **stale FL updates** via provenance **representations** (not
 | --- | --- |
 | FLCSP-style | `src/projections/flcsp_projection.py` |
 | ORBITCHAIN-style | `src/projections/orbitchain_projection.py` |
+| Bassa-ML-style | `src/projections/bassa_ml_projection.py` |
 | Proposed (lifecycle + state snapshots + cross-round lineage + event↔TX↔block) | `src/projections/proposed_projection.py` |
 
 **Core code:** `src/query_engine.py` (answers: DIRECT / INFERRED / AMBIGUOUS / UNAVAILABLE), `src/indistinguishability.py`, `src/evaluator.py`, CLI `main.py`.
@@ -29,17 +35,31 @@ Post-hoc tracing of **stale FL updates** via provenance **representations** (not
 ```bash
 pip install -r requirements.txt
 python main.py all
+python -m experimet_b.runtime_main
+python -m experiment_c.distributed_main
 python -m pytest -q
 ```
 
-Outputs: `results/query_results.csv`, `query_coverage.csv`, `indistinguishable_pairs.csv`, `ablation_results.csv`, `experiment_report.md`.
+Outputs: `results/query_results.csv`, `query_coverage.csv`, `indistinguishable_pairs.csv`, `ablation_results.csv`, `inference_rules.csv`, `experiment_report.md`, `concise_result_section.md`.
+
+Experiment B outputs are kept separately under `experimet_b/runtime_results/`.
+The independent-process upgrade is Experiment C under `experiment_c/`, with
+results in `experiment_c/distributed_results/`.
+
+- `runtime_query_results.csv`: FLCSP, ORBITCHAIN, Bassa-ML and proposed Q1-Q7 results;
+- `runtime_stale_stage_derivation.csv`: checkpoint models used to derive truth;
+- `runtime_metrics.csv`: runtime, capture, ledger, storage and latency metrics;
+- `runtime_report.md`: concise runtime result report;
+- one folder per scenario containing the independent execution log, captured
+  provenance events, ledger, ground truth and all four graphs.
 
 ## Layout
 
 ```
 data/{ground_truth,generated}/   src/{schemas,scenarios,graph_builder,query_engine,
                                    indistinguishability,evaluator,projections/}
-main.py  tests/  results/  tools/view_graph.py
+main.py  experimet_b/  experiment_c/  tests/  results/
+tools/view_graph.py
 ```
 
-Baselines are **paper-inspired abstractions**, not full FLCSP/ORBITCHAIN reimplementations.
+Baselines are **paper-inspired abstractions**, not full FLCSP/ORBITCHAIN/Bassa-ML reimplementations.

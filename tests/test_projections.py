@@ -135,6 +135,27 @@ def test_orbitchain_update_hash_is_scenario_independent(
     assert len(hashes) == 1
 
 
+def test_bassa_ml_projection_keeps_paper_grounded_objects(
+    graphs: dict[Representation, dict[str, nx.MultiDiGraph]],
+) -> None:
+    """Bassa-ML keeps Model Cards/ledger records but not invented checkpoints."""
+    for graph in graphs[Representation.BASSA_ML_STYLE].values():
+        assert nodes_by_subtype(graph, Subtype.LOCAL_TRAINING)
+        assert nodes_by_subtype(graph, Subtype.LOCAL_UPDATE)
+        assert nodes_by_subtype(graph, Subtype.MODEL_CARD)
+        assert nodes_by_subtype(graph, Subtype.UPDATE_SUBMISSION)
+        assert nodes_by_subtype(graph, Subtype.TRANSACTION)
+        assert nodes_by_subtype(graph, Subtype.BLOCK)
+        assert nodes_by_subtype(graph, Subtype.AGGREGATION)
+        for subtype in (
+            Subtype.UPDATE_RECEPTION,
+            Subtype.UPDATE_ACCEPTANCE,
+            Subtype.UPDATE_INCORPORATION,
+            Subtype.MODEL_STATE_SNAPSHOT,
+        ):
+            assert not nodes_by_subtype(graph, subtype)
+
+
 @pytest.mark.parametrize("representation", list(Representation))
 def test_every_node_and_edge_carries_the_minimum_contract(
     representation: Representation,

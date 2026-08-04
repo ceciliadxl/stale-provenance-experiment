@@ -1,0 +1,119 @@
+[
+  {
+    "block_hash": "bac6d886ea431f061975fcebac94adc8fa07390da666cb279a75168d37f6883a",
+    "block_id": "RBLOCK_training_delay_001",
+    "event_type": "update_submitted",
+    "payload_hash": "d430533d3217131ea05462522da5237ff003e41382c03d1178529114067e90bb",
+    "previous_hash": "GENESIS",
+    "timestamp_ns": 1785876285663004000,
+    "transaction_id": "RTX_training_delay_001"
+  },
+  {
+    "block_hash": "ea8aebbef94470489dae3984eae47ed60843ab4c544f6e7e2328f6313e73d251",
+    "block_id": "RBLOCK_training_delay_002",
+    "event_type": "update_submitted",
+    "payload_hash": "962fcf75e5051ab9aeca08244149826f9f3906afe202c6a2eaed8fdceb75e251",
+    "previous_hash": "bac6d886ea431f061975fcebac94adc8fa07390da666cb279a75168d37f6883a",
+    "timestamp_ns": 1785876285676331000,
+    "transaction_id": "RTX_training_delay_002"
+  },
+  {
+    "block_hash": "f37a95049e7b89954c61b0e589a7d85b414229ac26e4cb56b5ed0f1ff8e56a2f",
+    "block_id": "RBLOCK_training_delay_003",
+    "event_type": "update_submitted",
+    "payload_hash": "983c5aa0ea798a4746e503c85dc1e56ee56ed782fc4660d30361eff97935da66",
+    "previous_hash": "ea8aebbef94470489dae3984eae47ed60843ab4c544f6e7e2328f6313e73d251",
+    "timestamp_ns": 1785876287009876000,
+    "transaction_id": "RTX_training_delay_003"
+  },
+  {
+    "block_hash": "9121b64d78fb48fb151ebd9c2ec45ee76df69305e86d4732ec3d22256e636f2f",
+    "block_id": "RBLOCK_training_delay_004",
+    "event_type": "update_submitted",
+    "payload_hash": "cde66f8b03a4774cc3dc1594a3d218f0c7fae7f1cf689ef1c19f73e9f965ff54",
+    "previous_hash": "f37a95049e7b89954c61b0e589a7d85b414229ac26e4cb56b5ed0f1ff8e56a2f",
+    "timestamp_ns": 1785876287013580000,
+    "transaction_id": "RTX_training_delay_004"
+  },
+  {
+    "block_hash": "c50f628774162d7eaa6956daa8c30f2cde08d6ce2e05c314f15d6773ec71238d",
+    "block_id": "RBLOCK_training_delay_005",
+    "event_type": "update_submitted",
+    "payload_hash": "2dcd43b5e90b8d3a370393b9f3b224c051641b60b19e5a419d37065652d4c48c",
+    "previous_hash": "9121b64d78fb48fb151ebd9c2ec45ee76df69305e86d4732ec3d22256e636f2f",
+    "timestamp_ns": 1785876291692906000,
+    "transaction_id": "RTX_training_delay_005"
+  },
+  {
+    "block_hash": "201e17f05e50cb4ae23baad40c98b340295ade91690aae67d8709a3413cfe61c",
+    "block_id": "RBLOCK_training_delay_006",
+    "event_type": "update_received",
+    "payload_hash": "da63237be0e40511b37b5d88e3fdd015f0f1d46605a3e933f81ec1c1637eadcf",
+    "previous_hash": "c50f628774162d7eaa6956daa8c30f2cde08d6ce2e05c314f15d6773ec71238d",
+    "timestamp_ns": 1785876291702312000,
+    "transaction_id": "RTX_training_delay_006"
+  },
+  {
+    "block_hash": "813a5cbe01ddb98436e0b838443e6ed207a4b3dc65adb5d19d777a835e7ac03e",
+    "block_id": "RBLOCK_training_delay_007",
+    "event_type": "update_accepted",
+    "payload_hash": "07184038f6bdf948f41178c6d90e7365f0744bcb21a5822b6c4aee94d3f1d243",
+    "previous_hash": "201e17f05e50cb4ae23baad40c98b340295ade91690aae67d8709a3413cfe61c",
+    "timestamp_ns": 1785876291702331000,
+    "transaction_id": "RTX_training_delay_007"
+  },
+  {
+    "block_hash": "001d1dbebea56004a96408e907f899310a614f44f4f914ed7847fe2cc1135a16",
+    "block_id": "RBLOCK_training_delay_008",
+    "event_type": "update_incorporated",
+    "payload_hash": "7d8bf248523c581a4c9d9f17a5e78abf736be1e84697da9232d11052b7f8e16f",
+    "previous_hash": "813a5cbe01ddb98436e0b838443e6ed207a4b3dc65adb5d19d777a835e7ac03e",
+    "timestamp_ns": 1785876291921965000,
+    "transaction_id": "RTX_training_delay_008"
+  },
+  {
+    "block_hash": "e8aab83c479fa4a70a96fae74fdd7b8be4fafe90da0c747e68072b401e381e4e",
+    "block_id": "RBLOCK_training_delay_009",
+    "event_type": "aggregation_completed",
+    "payload_hash": "dae6f98565c02dad7efb771c10bd4e1e84a0a1371db05d93f4fcb6b2cab43d30",
+    "previous_hash": "001d1dbebea56004a96408e907f899310a614f44f4f914ed7847fe2cc1135a16",
+    "timestamp_ns": 1785876291922118000,
+    "transaction_id": "RTX_training_delay_009"
+  },
+  {
+    "block_hash": "5a22a95bb15304916c1f273e7d74a633264cb11f9c10814cdcb12b914da7b3b4",
+    "block_id": "RBLOCK_training_delay_010",
+    "event_type": "update_submitted",
+    "payload_hash": "d755a090a11e009e6f58276f7d7a5851d1b4af41cbbd9192c27a0dc1f237cd01",
+    "previous_hash": "e8aab83c479fa4a70a96fae74fdd7b8be4fafe90da0c747e68072b401e381e4e",
+    "timestamp_ns": 1785876292969177000,
+    "transaction_id": "RTX_training_delay_010"
+  },
+  {
+    "block_hash": "08288bf294662eea69f75f43bfc60793df3171afdbf8bd364a346462e7368e59",
+    "block_id": "RBLOCK_training_delay_011",
+    "event_type": "update_submitted",
+    "payload_hash": "bcac0fd17f0cd73343f8ba18f6201b87e0fd8b2a0a2fdb5bf530164bc675a417",
+    "previous_hash": "5a22a95bb15304916c1f273e7d74a633264cb11f9c10814cdcb12b914da7b3b4",
+    "timestamp_ns": 1785876292972934000,
+    "transaction_id": "RTX_training_delay_011"
+  },
+  {
+    "block_hash": "762b8899a7fa418894ba58886106cca669e10526303ca33aee8d589506765d32",
+    "block_id": "RBLOCK_training_delay_012",
+    "event_type": "update_submitted",
+    "payload_hash": "73267cdccb231ca93b2459443a90c481685e46f2b8de584ab54c83265b882eb3",
+    "previous_hash": "08288bf294662eea69f75f43bfc60793df3171afdbf8bd364a346462e7368e59",
+    "timestamp_ns": 1785876294310340000,
+    "transaction_id": "RTX_training_delay_012"
+  },
+  {
+    "block_hash": "8ccb136a4477a1d558d8645df51e6d84fcee4740019c76cbae9bf4e0499c3c06",
+    "block_id": "RBLOCK_training_delay_013",
+    "event_type": "update_submitted",
+    "payload_hash": "8b3fb745174f5edd06a46a79e8df5fe646f34ed208aa771fa690f38c2ac02619",
+    "previous_hash": "762b8899a7fa418894ba58886106cca669e10526303ca33aee8d589506765d32",
+    "timestamp_ns": 1785876294314058000,
+    "transaction_id": "RTX_training_delay_013"
+  }
+]

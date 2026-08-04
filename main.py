@@ -23,6 +23,7 @@ import pandas as pd
 from src import scenarios
 from src.evaluator import (
     ablation_frame,
+    build_concise_result_section,
     build_report,
     coverage_frame,
     plot_coverage,
@@ -45,7 +46,7 @@ RESULTS_DIR = PROJECT_ROOT / "results"
 # Pipeline stages
 # --------------------------------------------------------------------------- #
 def generate(verbose: bool = True) -> dict[Representation, dict[str, nx.MultiDiGraph]]:
-    """Write the three ground-truth histories and their three projections."""
+    """Write the three ground-truth histories and all representation projections."""
     scenarios.write_all(GROUND_TRUTH_DIR)
     ground_truths = scenarios.load_all(GROUND_TRUTH_DIR)
 
@@ -159,16 +160,28 @@ def report(verbose: bool = True) -> dict[str, Path]:
         "indistinguishable_pairs": RESULTS_DIR / "indistinguishable_pairs.csv",
         "ablation_results": RESULTS_DIR / "ablation_results.csv",
         "experiment_report": RESULTS_DIR / "experiment_report.md",
+        "inference_rules": RESULTS_DIR / "inference_rules.csv",
+        "concise_results": RESULTS_DIR / "concise_result_section.md",
     }
     query_results.to_csv(paths["query_results"], index=False)
     coverage.to_csv(paths["query_coverage"], index=False)
     pairs.to_csv(paths["indistinguishable_pairs"], index=False)
     ablations.to_csv(paths["ablation_results"], index=False)
+    inference_columns = [
+        "representation", "scenario_id", "query_id", "answer",
+        "inference_assumption", "reason", "is_correct",
+    ]
+    query_results.loc[
+        query_results["status"] == QueryStatus.INFERRED.value, inference_columns
+    ].to_csv(paths["inference_rules"], index=False)
 
     markdown = build_report(
         ground_truths, graphs, results, coverage, findings, ablations
     )
     paths["experiment_report"].write_text(markdown, encoding="utf-8")
+    paths["concise_results"].write_text(
+        build_concise_result_section(coverage, results), encoding="utf-8"
+    )
 
     figure = plot_coverage(coverage, RESULTS_DIR / "query_coverage.png")
     if figure is not None:

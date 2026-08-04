@@ -81,6 +81,10 @@ def test_baselines_cannot_separate_the_histories_but_the_proposal_can(
         for finding in by_representation[Representation.ORBITCHAIN_STYLE]
     )
     assert all(
+        finding.indistinguishable
+        for finding in by_representation[Representation.BASSA_ML_STYLE]
+    )
+    assert all(
         finding.distinguishable_by_query and not finding.indistinguishable
         for finding in by_representation[Representation.PROPOSED]
     )
@@ -98,9 +102,9 @@ def test_findings_cover_every_pair_and_query(
     ground_truths: list[GroundTruth],
     graphs: dict[Representation, dict[str, nx.MultiDiGraph]],
 ) -> None:
-    """Three representations x three scenario pairs x seven queries."""
+    """Four representations x three scenario pairs x seven queries."""
     findings = compare_all(ground_truths, graphs)
-    assert len(findings) == 3 * 3 * 7
+    assert len(findings) == 4 * 3 * 7
     assert {finding.conclusion for finding in findings} <= {
         "SAME_GROUND_TRUTH",
         "IDENTICAL_PROJECTION",

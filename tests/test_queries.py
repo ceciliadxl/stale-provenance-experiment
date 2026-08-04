@@ -99,6 +99,25 @@ def test_orbitchain_inference_is_wrong_when_the_commit_is_conflated(
     assert results["Q2"].is_correct is False
 
 
+def test_bassa_ml_capability_profile(
+    graphs: dict[Representation, dict[str, nx.MultiDiGraph]],
+    ground_truth_by_id: dict[str, GroundTruth],
+) -> None:
+    """Bassa-ML answers model/aggregation lineage but lacks lifecycle states."""
+    for scenario_id, ground_truth in ground_truth_by_id.items():
+        results = _results(
+            graphs[Representation.BASSA_ML_STYLE][scenario_id], ground_truth
+        )
+        assert results["Q1"].status is QueryStatus.DIRECT
+        assert results["Q4"].status is QueryStatus.DIRECT
+        assert results["Q6"].status is QueryStatus.INFERRED
+        assert results["Q6"].inference_assumption
+        assert results["Q2"].status is QueryStatus.UNAVAILABLE
+        assert results["Q3"].status is QueryStatus.UNAVAILABLE
+        assert results["Q5"].status is QueryStatus.AMBIGUOUS
+        assert results["Q7"].status is QueryStatus.UNAVAILABLE
+
+
 def test_no_query_ever_raises_on_an_empty_graph(
     ground_truth_by_id: dict[str, GroundTruth],
 ) -> None:

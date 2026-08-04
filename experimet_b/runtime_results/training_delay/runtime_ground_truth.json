@@ -1,0 +1,96 @@
+{
+  "acceptance_block": "RBLOCK_training_delay_003",
+  "acceptance_result": "accepted",
+  "acceptance_time": 10,
+  "acceptance_transaction": "RTX_training_delay_003",
+  "aggregation_block": "RBLOCK_training_delay_005",
+  "aggregation_id": "A4",
+  "aggregation_round": 4,
+  "aggregation_time": 12,
+  "aggregation_transaction": "RTX_training_delay_005",
+  "base_model": "GM1",
+  "base_model_version": 1,
+  "client_id": "HospitalA",
+  "co_contributors": [
+    "HospitalB",
+    "HospitalC"
+  ],
+  "commit_round": 4,
+  "coordinator_id": "Coordinator",
+  "descendant_models": [
+    "GM5",
+    "GM6"
+  ],
+  "description": "Runtime-derived truth from independent execution events.",
+  "distribution_block": "RBLOCK_training_delay_005",
+  "distribution_transaction": "RTX_training_delay_005",
+  "global_model_timeline": [
+    {
+      "created_at": 1,
+      "derived_from": null,
+      "model_id": "GM1",
+      "round": 1,
+      "version": 1
+    },
+    {
+      "created_at": 4,
+      "derived_from": "GM1",
+      "model_id": "GM2",
+      "round": 2,
+      "version": 2
+    },
+    {
+      "created_at": 6,
+      "derived_from": "GM2",
+      "model_id": "GM3",
+      "round": 3,
+      "version": 3
+    },
+    {
+      "created_at": 13,
+      "derived_from": "GM3",
+      "model_id": "GM4",
+      "round": 4,
+      "version": 4
+    },
+    {
+      "created_at": 15,
+      "derived_from": "GM4",
+      "model_id": "GM5",
+      "round": 5,
+      "version": 5
+    },
+    {
+      "created_at": 17,
+      "derived_from": "GM5",
+      "model_id": "GM6",
+      "round": 6,
+      "version": 6
+    }
+  ],
+  "incorporation_block": "RBLOCK_training_delay_004",
+  "incorporation_time": 11,
+  "incorporation_transaction": "RTX_training_delay_004",
+  "model_at_acceptance": "GM3",
+  "model_at_incorporation": "GM3",
+  "model_at_reception": "GM3",
+  "model_at_submission": "GM3",
+  "model_at_training_end": "GM3",
+  "model_at_training_start": "GM1",
+  "output_model": "GM4",
+  "partial_aggregation_block": "RBLOCK_training_delay_005",
+  "partial_aggregation_transaction": "RTX_training_delay_005",
+  "reception_block": "RBLOCK_training_delay_002",
+  "reception_time": 9,
+  "reception_transaction": "RTX_training_delay_002",
+  "scenario_id": "training_delay",
+  "stale_cause": "slow_local_training",
+  "stale_stage": "during_training",
+  "submission_block": "RBLOCK_training_delay_001",
+  "submission_time": 8,
+  "submission_transaction": "RTX_training_delay_001",
+  "training_end_time": 7,
+  "training_start_time": 2,
+  "update_id": "U1",
+  "update_weight": 0.5
+}

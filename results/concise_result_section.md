@@ -1,0 +1,9 @@
+# Concise Result Section
+
+Across the three controlled stale-update scenarios, the Bassa-ML-style projection answered 6 of 21 queries directly (0.2857) and 3 by inference, with an overall correct-answer rate of 0.4286. Its capability profile was identical in every scenario: Q1=DIRECT, Q2=UNAVAILABLE, Q3=UNAVAILABLE, Q4=DIRECT, Q5=AMBIGUOUS, Q6=INFERRED, Q7=UNAVAILABLE.
+
+Bassa-ML directly preserved the model consumed by local training (Q1) and the aggregation that used the local update (Q4). It recovered later downstream global models (Q6) only under the explicit sequential-round assumption that each round's global model derives from the preceding round. The Model Card and ledger transaction documented the local model, its generator, generation time, participants, aggregator, and inclusion in the aggregation block, but did not record the current global model at submission or acceptance (Q2-Q3), separate acceptance/incorporation evidence (Q7), or enough lifecycle checkpoints to localise staleness (Q5).
+
+Consequently, Bassa-ML-style achieved zero Q5 scenario distinguishability: training, network, and post-acceptance queue delays remained query-indistinguishable. Its direct-answer count (6) was lower than FLCSP-style (9) and higher than ORBITCHAIN-style (3), while all three baselines had zero Q5 distinguishability. The proposed representation answered all 21 queries directly and correctly and distinguished all three stale stages. These results support the narrower conclusion that Bassa-ML's Model Card and block-level audit trail are useful for model/aggregation provenance but are insufficient, as represented in the paper, for unambiguous post-inconsistency lifecycle tracing.
+
+The comparison evaluates paper-grounded representation-level abstractions, not complete system implementations or performance.

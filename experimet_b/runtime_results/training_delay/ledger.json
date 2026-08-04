@@ -1,0 +1,47 @@
+[
+  {
+    "block_hash": "b343f9533f3baf3cbd54be206e690218b7bc7eaa569e6ae6173942d5a295f60b",
+    "block_id": "RBLOCK_training_delay_001",
+    "event_type": "update_submitted",
+    "payload_hash": "c3272b197d6201911a79509b16bc35f13606024fb52a2028eac6e05adeaf3bff",
+    "previous_hash": "GENESIS",
+    "timestamp_ns": 1785873009925710000,
+    "transaction_id": "RTX_training_delay_001"
+  },
+  {
+    "block_hash": "9ea06f4d8b15855a39df45c3dbe6a148d4aab55981506dab88b3866ba855a58b",
+    "block_id": "RBLOCK_training_delay_002",
+    "event_type": "update_received",
+    "payload_hash": "c760a3ae5f21a49a6cf18343107d00b53daf3447b141cb69497caa813681fecf",
+    "previous_hash": "b343f9533f3baf3cbd54be206e690218b7bc7eaa569e6ae6173942d5a295f60b",
+    "timestamp_ns": 1785873009950166000,
+    "transaction_id": "RTX_training_delay_002"
+  },
+  {
+    "block_hash": "c747335df0dd7b6cf68a620399eab3926c577f0d20ef0f6925a4702a16b10047",
+    "block_id": "RBLOCK_training_delay_003",
+    "event_type": "update_accepted",
+    "payload_hash": "c82554855a1629cb020c1ef3aa0a5490a67202b89b3d0dc6ae7d0e89470d8199",
+    "previous_hash": "9ea06f4d8b15855a39df45c3dbe6a148d4aab55981506dab88b3866ba855a58b",
+    "timestamp_ns": 1785873009950208000,
+    "transaction_id": "RTX_training_delay_003"
+  },
+  {
+    "block_hash": "0630e903ed5fdcd9d53bebeac7e6b8d279125f065ffc592403c49aedb5f26284",
+    "block_id": "RBLOCK_training_delay_004",
+    "event_type": "update_incorporated",
+    "payload_hash": "1e3debbde6c1fa46664742c66526bb290fc5c8a7fb1e5a3b59d2f5862466a4ae",
+    "previous_hash": "c747335df0dd7b6cf68a620399eab3926c577f0d20ef0f6925a4702a16b10047",
+    "timestamp_ns": 1785873009950723000,
+    "transaction_id": "RTX_training_delay_004"
+  },
+  {
+    "block_hash": "00bef7131c85997336b5c242e3899a6de65d26dc5ed487f3493d244f5e0e9f60",
+    "block_id": "RBLOCK_training_delay_005",
+    "event_type": "aggregation_completed",
+    "payload_hash": "972cd313181513a74f52bc5dbc35696cc90e3a5bdcab94fbd01e5b6e55357c9c",
+    "previous_hash": "0630e903ed5fdcd9d53bebeac7e6b8d279125f065ffc592403c49aedb5f26284",
+    "timestamp_ns": 1785873009950915000,
+    "transaction_id": "RTX_training_delay_005"
+  }
+]

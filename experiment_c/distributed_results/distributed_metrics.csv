@@ -1,0 +1,4 @@
+scenario_id,runtime_seconds,independent_processes,process_ids,coordinator_has_client_dataloader,http_model_upload,distinct_global_models,ledger_verified,proposed_correct
+training_delay,11.708845,10,"[39273, 39290, 39291, 39292, 39293, 39294, 39325, 39326, 39341, 39342]",False,True,6,True,7
+network_delay,10.975692,10,"[39358, 39361, 39377, 39378, 39379, 39380, 39413, 39414, 39430, 39431]",False,True,6,True,7
+queue_delay,8.120749,10,"[39446, 39449, 39462, 39463, 39478, 39479, 39494, 39495, 39510, 39511]",False,True,6,True,7

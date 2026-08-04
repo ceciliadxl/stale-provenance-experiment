@@ -1,0 +1,4 @@
+scenario_id,training_start,training_end,submission,reception,acceptance,incorporation,derived_stale_stage
+training_delay,GM1,GM3,GM3,GM3,GM3,GM3,during_training
+network_delay,GM1,GM1,GM1,GM3,GM3,GM3,during_transmission
+queue_delay,GM1,GM1,GM1,GM1,GM1,GM3,after_acceptance_before_incorporation

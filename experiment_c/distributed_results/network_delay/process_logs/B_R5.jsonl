@@ -1,0 +1,3 @@
+{"base_model": "GM4", "client_id": "HospitalB", "current_model": "GM4", "event_type": "model_downloaded", "monotonic_ns": 192047564277541, "process_id": 39413, "process_role": "client", "update_id": "B_R5", "wall_time_ns": 1785876304493268000}
+{"base_model": "GM4", "client_id": "HospitalB", "current_model": "GM4", "event_type": "training_started", "monotonic_ns": 192047564279125, "process_id": 39413, "process_role": "client", "update_id": "B_R5", "wall_time_ns": 1785876304493270000}
+{"base_model": "GM4", "client_id": "HospitalB", "current_model": "GM4", "event_type": "training_completed", "monotonic_ns": 192047585801166, "process_id": 39413, "process_role": "client", "training_loss": 1.9219170808792114, "update_id": "B_R5", "wall_time_ns": 1785876304514792000}

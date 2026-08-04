@@ -1,0 +1,436 @@
+{
+  "graph": {
+    "representation": "orbitchain_style",
+    "scenario_id": "queue_delay"
+  },
+  "nodes": [
+    {
+      "id": "Commit_U1",
+      "node_type": "Activity",
+      "representation": "orbitchain_style",
+      "round": 4,
+      "scenario_id": "queue_delay",
+      "subtype": "Commit",
+      "timestamp": 6
+    },
+    {
+      "id": "Coordinator",
+      "node_type": "Agent",
+      "representation": "orbitchain_style",
+      "scenario_id": "queue_delay",
+      "subtype": "Coordinator",
+      "timestamp": null
+    },
+    {
+      "id": "Distribute_GM1",
+      "node_type": "Activity",
+      "representation": "orbitchain_style",
+      "round": 1,
+      "scenario_id": "queue_delay",
+      "subtype": "Distribute",
+      "timestamp": 1
+    },
+    {
+      "id": "Distribute_GM2",
+      "node_type": "Activity",
+      "representation": "orbitchain_style",
+      "round": 2,
+      "scenario_id": "queue_delay",
+      "subtype": "Distribute",
+      "timestamp": 21
+    },
+    {
+      "id": "Distribute_GM3",
+      "node_type": "Activity",
+      "representation": "orbitchain_style",
+      "round": 3,
+      "scenario_id": "queue_delay",
+      "subtype": "Distribute",
+      "timestamp": 35
+    },
+    {
+      "id": "Distribute_GM4",
+      "node_type": "Activity",
+      "representation": "orbitchain_style",
+      "round": 4,
+      "scenario_id": "queue_delay",
+      "subtype": "Distribute",
+      "timestamp": 38
+    },
+    {
+      "id": "Distribute_GM5",
+      "node_type": "Activity",
+      "representation": "orbitchain_style",
+      "round": 5,
+      "scenario_id": "queue_delay",
+      "subtype": "Distribute",
+      "timestamp": 52
+    },
+    {
+      "id": "Distribute_GM6",
+      "node_type": "Activity",
+      "representation": "orbitchain_style",
+      "round": 6,
+      "scenario_id": "queue_delay",
+      "subtype": "Distribute",
+      "timestamp": 66
+    },
+    {
+      "id": "GM1",
+      "node_type": "Entity",
+      "representation": "orbitchain_style",
+      "round": 1,
+      "scenario_id": "queue_delay",
+      "subtype": "GlobalModelVersion",
+      "timestamp": null,
+      "version": 1
+    },
+    {
+      "id": "GM2",
+      "node_type": "Entity",
+      "representation": "orbitchain_style",
+      "round": 2,
+      "scenario_id": "queue_delay",
+      "subtype": "GlobalModelVersion",
+      "timestamp": null,
+      "version": 2
+    },
+    {
+      "id": "GM3",
+      "node_type": "Entity",
+      "representation": "orbitchain_style",
+      "round": 3,
+      "scenario_id": "queue_delay",
+      "subtype": "GlobalModelVersion",
+      "timestamp": null,
+      "version": 3
+    },
+    {
+      "id": "GM4",
+      "node_type": "Entity",
+      "representation": "orbitchain_style",
+      "round": 4,
+      "scenario_id": "queue_delay",
+      "subtype": "GlobalModelVersion",
+      "timestamp": null,
+      "version": 4
+    },
+    {
+      "id": "GM5",
+      "node_type": "Entity",
+      "representation": "orbitchain_style",
+      "round": 5,
+      "scenario_id": "queue_delay",
+      "subtype": "GlobalModelVersion",
+      "timestamp": null,
+      "version": 5
+    },
+    {
+      "id": "GM6",
+      "node_type": "Entity",
+      "representation": "orbitchain_style",
+      "round": 6,
+      "scenario_id": "queue_delay",
+      "subtype": "GlobalModelVersion",
+      "timestamp": null,
+      "version": 6
+    },
+    {
+      "aggregation_id": "A4",
+      "id": "GlobalAgg_A4",
+      "node_type": "Activity",
+      "representation": "orbitchain_style",
+      "round": 4,
+      "scenario_id": "queue_delay",
+      "subtype": "GlobalAgg",
+      "timestamp": 37
+    },
+    {
+      "id": "HospitalA",
+      "node_type": "Agent",
+      "representation": "orbitchain_style",
+      "scenario_id": "queue_delay",
+      "subtype": "HospitalClient",
+      "timestamp": null
+    },
+    {
+      "id": "HospitalB",
+      "node_type": "Agent",
+      "representation": "orbitchain_style",
+      "scenario_id": "queue_delay",
+      "subtype": "HospitalClient",
+      "timestamp": null
+    },
+    {
+      "id": "HospitalC",
+      "node_type": "Agent",
+      "representation": "orbitchain_style",
+      "scenario_id": "queue_delay",
+      "subtype": "HospitalClient",
+      "timestamp": null
+    },
+    {
+      "aggregation_id": "A4",
+      "id": "PartialAgg_A4",
+      "node_type": "Activity",
+      "representation": "orbitchain_style",
+      "round": 4,
+      "scenario_id": "queue_delay",
+      "subtype": "PartialAgg",
+      "timestamp": 36
+    },
+    {
+      "block_id": "RBLOCK_queue_delay_002",
+      "id": "RBLOCK_queue_delay_002",
+      "node_type": "Entity",
+      "representation": "orbitchain_style",
+      "scenario_id": "queue_delay",
+      "subtype": "Block",
+      "timestamp": null
+    },
+    {
+      "block_id": "RBLOCK_queue_delay_009",
+      "id": "RBLOCK_queue_delay_009",
+      "node_type": "Entity",
+      "representation": "orbitchain_style",
+      "scenario_id": "queue_delay",
+      "subtype": "Block",
+      "timestamp": null
+    },
+    {
+      "id": "RTX_queue_delay_002",
+      "node_type": "Entity",
+      "representation": "orbitchain_style",
+      "scenario_id": "queue_delay",
+      "subtype": "Transaction",
+      "timestamp": null,
+      "transaction_id": "RTX_queue_delay_002"
+    },
+    {
+      "id": "RTX_queue_delay_009",
+      "node_type": "Entity",
+      "representation": "orbitchain_style",
+      "scenario_id": "queue_delay",
+      "subtype": "Transaction",
+      "timestamp": null,
+      "transaction_id": "RTX_queue_delay_009"
+    },
+    {
+      "client_id": "HospitalA",
+      "id": "U1",
+      "node_type": "Entity",
+      "representation": "orbitchain_style",
+      "round": 4,
+      "scenario_id": "queue_delay",
+      "signature": "7dda0e586e232c4c",
+      "subtype": "LocalUpdate",
+      "timestamp": 6,
+      "update_hash": "db32b2d3894bb5bb"
+    }
+  ],
+  "edges": [
+    {
+      "source": "Commit_U1",
+      "target": "RTX_queue_delay_002",
+      "relation": "recordedIn",
+      "representation": "orbitchain_style",
+      "scenario_id": "queue_delay"
+    },
+    {
+      "source": "Commit_U1",
+      "target": "U1",
+      "relation": "used",
+      "representation": "orbitchain_style",
+      "scenario_id": "queue_delay"
+    },
+    {
+      "source": "Commit_U1",
+      "target": "HospitalA",
+      "relation": "wasAssociatedWith",
+      "representation": "orbitchain_style",
+      "scenario_id": "queue_delay"
+    },
+    {
+      "source": "Distribute_GM1",
+      "target": "GM1",
+      "relation": "used",
+      "representation": "orbitchain_style",
+      "scenario_id": "queue_delay"
+    },
+    {
+      "source": "Distribute_GM1",
+      "target": "Coordinator",
+      "relation": "wasAssociatedWith",
+      "representation": "orbitchain_style",
+      "scenario_id": "queue_delay"
+    },
+    {
+      "source": "Distribute_GM2",
+      "target": "GM2",
+      "relation": "used",
+      "representation": "orbitchain_style",
+      "scenario_id": "queue_delay"
+    },
+    {
+      "source": "Distribute_GM2",
+      "target": "Coordinator",
+      "relation": "wasAssociatedWith",
+      "representation": "orbitchain_style",
+      "scenario_id": "queue_delay"
+    },
+    {
+      "source": "Distribute_GM3",
+      "target": "GM3",
+      "relation": "used",
+      "representation": "orbitchain_style",
+      "scenario_id": "queue_delay"
+    },
+    {
+      "source": "Distribute_GM3",
+      "target": "Coordinator",
+      "relation": "wasAssociatedWith",
+      "representation": "orbitchain_style",
+      "scenario_id": "queue_delay"
+    },
+    {
+      "source": "Distribute_GM4",
+      "target": "RTX_queue_delay_009",
+      "relation": "recordedIn",
+      "representation": "orbitchain_style",
+      "scenario_id": "queue_delay"
+    },
+    {
+      "source": "Distribute_GM4",
+      "target": "GM4",
+      "relation": "used",
+      "representation": "orbitchain_style",
+      "scenario_id": "queue_delay"
+    },
+    {
+      "source": "Distribute_GM4",
+      "target": "Coordinator",
+      "relation": "wasAssociatedWith",
+      "representation": "orbitchain_style",
+      "scenario_id": "queue_delay"
+    },
+    {
+      "source": "Distribute_GM5",
+      "target": "GM5",
+      "relation": "used",
+      "representation": "orbitchain_style",
+      "scenario_id": "queue_delay"
+    },
+    {
+      "source": "Distribute_GM5",
+      "target": "Coordinator",
+      "relation": "wasAssociatedWith",
+      "representation": "orbitchain_style",
+      "scenario_id": "queue_delay"
+    },
+    {
+      "source": "Distribute_GM6",
+      "target": "GM6",
+      "relation": "used",
+      "representation": "orbitchain_style",
+      "scenario_id": "queue_delay"
+    },
+    {
+      "source": "Distribute_GM6",
+      "target": "Coordinator",
+      "relation": "wasAssociatedWith",
+      "representation": "orbitchain_style",
+      "scenario_id": "queue_delay"
+    },
+    {
+      "source": "GM4",
+      "target": "GlobalAgg_A4",
+      "relation": "wasGeneratedBy",
+      "representation": "orbitchain_style",
+      "scenario_id": "queue_delay"
+    },
+    {
+      "source": "GlobalAgg_A4",
+      "target": "HospitalA",
+      "relation": "hadContributor",
+      "representation": "orbitchain_style",
+      "scenario_id": "queue_delay"
+    },
+    {
+      "source": "GlobalAgg_A4",
+      "target": "HospitalB",
+      "relation": "hadContributor",
+      "representation": "orbitchain_style",
+      "scenario_id": "queue_delay"
+    },
+    {
+      "source": "GlobalAgg_A4",
+      "target": "HospitalC",
+      "relation": "hadContributor",
+      "representation": "orbitchain_style",
+      "scenario_id": "queue_delay"
+    },
+    {
+      "source": "GlobalAgg_A4",
+      "target": "RTX_queue_delay_009",
+      "relation": "recordedIn",
+      "representation": "orbitchain_style",
+      "scenario_id": "queue_delay"
+    },
+    {
+      "source": "GlobalAgg_A4",
+      "target": "Coordinator",
+      "relation": "wasAssociatedWith",
+      "representation": "orbitchain_style",
+      "scenario_id": "queue_delay"
+    },
+    {
+      "source": "GlobalAgg_A4",
+      "target": "PartialAgg_A4",
+      "relation": "wasInformedBy",
+      "representation": "orbitchain_style",
+      "scenario_id": "queue_delay"
+    },
+    {
+      "source": "PartialAgg_A4",
+      "target": "RTX_queue_delay_009",
+      "relation": "recordedIn",
+      "representation": "orbitchain_style",
+      "scenario_id": "queue_delay"
+    },
+    {
+      "source": "PartialAgg_A4",
+      "target": "U1",
+      "relation": "used",
+      "representation": "orbitchain_style",
+      "scenario_id": "queue_delay"
+    },
+    {
+      "source": "PartialAgg_A4",
+      "target": "Coordinator",
+      "relation": "wasAssociatedWith",
+      "representation": "orbitchain_style",
+      "scenario_id": "queue_delay"
+    },
+    {
+      "source": "PartialAgg_A4",
+      "target": "Commit_U1",
+      "relation": "wasInformedBy",
+      "representation": "orbitchain_style",
+      "scenario_id": "queue_delay"
+    },
+    {
+      "source": "RTX_queue_delay_002",
+      "target": "RBLOCK_queue_delay_002",
+      "relation": "includedIn",
+      "representation": "orbitchain_style",
+      "scenario_id": "queue_delay"
+    },
+    {
+      "source": "RTX_queue_delay_009",
+      "target": "RBLOCK_queue_delay_009",
+      "relation": "includedIn",
+      "representation": "orbitchain_style",
+      "scenario_id": "queue_delay"
+    }
+  ]
+}

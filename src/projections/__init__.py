@@ -13,12 +13,13 @@ from typing import Callable
 import networkx as nx
 
 from ..schemas import GroundTruth, Representation
-from . import flcsp_projection, orbitchain_projection, proposed_projection
+from . import bassa_ml_projection, flcsp_projection, orbitchain_projection, proposed_projection
 
 #: Mapping from representation to its builder function.
 PROJECTIONS: dict[Representation, Callable[[GroundTruth], nx.MultiDiGraph]] = {
     Representation.FLCSP_STYLE: flcsp_projection.build,
     Representation.ORBITCHAIN_STYLE: orbitchain_projection.build,
+    Representation.BASSA_ML_STYLE: bassa_ml_projection.build,
     Representation.PROPOSED: proposed_projection.build,
 }
 
@@ -26,6 +27,7 @@ PROJECTIONS: dict[Representation, Callable[[GroundTruth], nx.MultiDiGraph]] = {
 ASSUMPTIONS: dict[Representation, list[str]] = {
     Representation.FLCSP_STYLE: flcsp_projection.ASSUMPTIONS,
     Representation.ORBITCHAIN_STYLE: orbitchain_projection.ASSUMPTIONS,
+    Representation.BASSA_ML_STYLE: bassa_ml_projection.ASSUMPTIONS,
     Representation.PROPOSED: proposed_projection.ASSUMPTIONS,
 }
 
@@ -48,6 +50,7 @@ def project_all(ground_truth: GroundTruth) -> dict[Representation, nx.MultiDiGra
 __all__ = [
     "ASSUMPTIONS",
     "PROJECTIONS",
+    "bassa_ml_projection",
     "flcsp_projection",
     "orbitchain_projection",
     "project",
